@@ -69,8 +69,10 @@ $$ LANGUAGE plpgsql;
 --                       dag direct in Vandaag (niet Later) en wordt na
 --                       materialiseren gedeactiveerd, net als 'workday'.
 --
--- Categorieen: administratie = uitzoeken en regelen (papieren, aanvragen,
--- vergelijken); herinneringen = vastleggen en bewaren (fotoboek, groeiboek,
+-- Categorieen: regelen = binnenshuis achter laptop/telefoon (bestellen,
+-- papieren, aanvragen); onderweg = buitenshuis, ergens langs (winkel, pakketje
+-- ophalen, printen); bedenken = denkwerk/keuzes maken (kleur muur, plannen);
+-- herinneringen = vastleggen en bewaren (fotoboek, groeiboek,
 -- brieven).
 -- ---------------------------------------------------------------------------
 CREATE TABLE task_rules (
@@ -94,7 +96,7 @@ CREATE TABLE task_rules (
     created_at        timestamptz DEFAULT now(),
 
     CONSTRAINT task_rules_category_check
-        CHECK (category IN ('huishouden', 'werk', 'inkopen', 'cadeaus', 'berichten', 'administratie', 'herinneringen', 'overig')),
+        CHECK (category IN ('huishouden', 'werk', 'onderweg', 'cadeaus', 'berichten', 'regelen', 'bedenken', 'herinneringen', 'overig')),
     CONSTRAINT task_rules_rule_type_check
         CHECK (rule_type IN ('fixed', 'after_completion', 'yearly', 'workday', 'after_workday', 'once')),
     CONSTRAINT task_rules_recur_unit_check
@@ -146,7 +148,7 @@ CREATE TABLE tasks (
     updated_at        timestamptz DEFAULT now(),
 
     CONSTRAINT tasks_category_check
-        CHECK (category IN ('huishouden', 'werk', 'inkopen', 'cadeaus', 'berichten', 'administratie', 'herinneringen', 'overig')),
+        CHECK (category IN ('huishouden', 'werk', 'onderweg', 'cadeaus', 'berichten', 'regelen', 'bedenken', 'herinneringen', 'overig')),
     CONSTRAINT tasks_list_check
         CHECK (list IN ('today', 'quick', 'later'))
 );

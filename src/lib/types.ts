@@ -5,10 +5,11 @@
 export type TaskCategory =
   | 'huishouden'
   | 'werk'
-  | 'inkopen'
+  | 'onderweg'
   | 'cadeaus'
   | 'berichten'
-  | 'administratie'
+  | 'regelen'
+  | 'bedenken'
   | 'herinneringen'
   | 'overig'
 
